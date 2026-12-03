@@ -40,4 +40,12 @@ public class SymptomController {
         return service.getAll();
     }
 
+    // Symptom löschen (DELETE)
+    @CrossOrigin
+    @DeleteMapping("/symptoms/{id}")
+    public void deleteSymptom(@PathVariable Long id) {
+        logger.info("DELETE request for symptom with id: {}", id);
+        service.delete(id);
+    }
+
     }

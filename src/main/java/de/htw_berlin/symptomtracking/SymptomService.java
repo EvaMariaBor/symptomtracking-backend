@@ -1,3 +1,4 @@
+
 package de.htw_berlin.symptomtracking;
 
 import org.springframework.stereotype.Service;
@@ -22,5 +23,9 @@ public class SymptomService {
 
     public Symptom save(Symptom symptom) {
         return repository.save(symptom);
+    }
+
+    public void delete(Long id) {
+        repository.deleteById(id);
     }
 }

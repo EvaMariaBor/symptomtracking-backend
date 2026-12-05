@@ -47,5 +47,13 @@ public class SymptomController {
         logger.info("DELETE request for symptom with id: {}", id);
         service.delete(id);
     }
+    // Symptom bearbeiten (PUT)
+    @CrossOrigin
+    @PutMapping("/symptoms/{id}")
+    public Symptom updateSymptom(@PathVariable Long id,
+                                 @RequestBody Symptom symptom) {
+        logger.info("PUT request for symptom with id: {}", id);
+        return service.update(id, symptom);
+    }
 
     }

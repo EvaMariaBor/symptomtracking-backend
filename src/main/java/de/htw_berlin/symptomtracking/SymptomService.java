@@ -1,7 +1,8 @@
-
 package de.htw_berlin.symptomtracking;
 
 import org.springframework.stereotype.Service;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @Service
@@ -27,5 +28,17 @@ public class SymptomService {
 
     public void delete(Long id) {
         repository.deleteById(id);
+    }
+
+    // Symptom bearbeiten
+    public Symptom update(Long id, Symptom symptom) {
+        Symptom existing = repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Symptom nicht gefunden"));
+
+        existing.setBezeichnung(symptom.getBezeichnung());
+        existing.setStaerke(symptom.getStaerke());
+
+        return repository.save(existing);
     }
 }
